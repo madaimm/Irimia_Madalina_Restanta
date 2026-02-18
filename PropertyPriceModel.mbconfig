@@ -1,0 +1,410 @@
+﻿{
+  "Scenario": "Regression",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Users\\mada_\\Desktop\\BAMI\\5.BigData_Covaci_VisualStudio\\Date curatate.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "Title",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Bedrooms",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Bathrooms",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Floor_no",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Occupancy_status",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Floor_area",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "City",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Price_in_taka",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Location",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": 0.42266357769618718,
+        "RuntimeInSeconds": 3.55,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3",
+          "e0": {
+            "OutputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ],
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "InputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location",
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "NumberOfLeaves": 8,
+            "MinimumExampleCountPerLeaf": 21,
+            "NumberOfTrees": 60,
+            "MaximumBinCountPerFeature": 99,
+            "FeatureFraction": 0.54583446178126449,
+            "LearningRate": 0.99999977667298645,
+            "LabelColumnName": "Price_in_taka",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": 0.41780159096765851,
+        "RuntimeInSeconds": 1.457,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e4",
+          "e0": {
+            "OutputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ],
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "InputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location",
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "NumberOfTrees": 7,
+            "NumberOfLeaves": 5,
+            "FeatureFraction": 0.9537206,
+            "LabelColumnName": "Price_in_taka",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": 0.41740012667123116,
+        "RuntimeInSeconds": 2.815,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e4",
+          "e0": {
+            "OutputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ],
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "InputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location",
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 0.9008799,
+            "LabelColumnName": "Price_in_taka",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": 0.41537376363204304,
+        "RuntimeInSeconds": 1.299,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e4",
+          "e0": {
+            "OutputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ],
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "InputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location",
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "NumberOfTrees": 7,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Price_in_taka",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": 0.41444039542647804,
+        "RuntimeInSeconds": 2.747,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3",
+          "e0": {
+            "OutputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ],
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "InputColumnNames": [
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ]
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Occupancy_status",
+              "City",
+              "Location",
+              "Bedrooms",
+              "Bathrooms",
+              "Floor_no",
+              "Floor_area"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "NumberOfLeaves": 28,
+            "MinimumExampleCountPerLeaf": 25,
+            "NumberOfTrees": 26,
+            "MaximumBinCountPerFeature": 482,
+            "FeatureFraction": 0.86236333051732272,
+            "LearningRate": 0.38540157181327384,
+            "LabelColumnName": "Price_in_taka",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "Concatenate",
+      "e3": "FastTreeRegression",
+      "e4": "FastForestRegression",
+      "e5": "LightGbmRegression",
+      "e6": "LbfgsPoissonRegressionRegression",
+      "e7": "SdcaRegression"
+    },
+    "Schema": "e0 * e1 * e2 * (e3 + e4 + e5 + e6 + e7)",
+    "MetricName": "RSquared",
+    "ModelFilePath": "C:\\Users\\mada_\\Desktop\\BAMI\\5.BigData_Covaci_VisualStudio\\Irimia_Madalina_Restanta\\PropertyPriceModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RegressionTrainingOption",
+    "TrainingTime": 180,
+    "LabelColumn": "Price_in_taka",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}

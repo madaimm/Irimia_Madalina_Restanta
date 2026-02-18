@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Acasă";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h2>Gestiune Imobiliare</h2>
+        <p>Aplicatie pentru gestionarea datelor imobiliare si calcularea preturilor prin Machine Learning.</p>
+    </div>
+
+    <hr />
+
+    <div class="mb-5">
+        <h4>Predictie Pret</h4>
+        <ul>
+            <li>
+                <p>Accesati lista de proprietati pentru a vedea datele si a folosi functia de predictie pret:</p>
+                <a asp-controller="Properties" asp-action="Index" class="btn btn-primary">Vezi Proprietati</a>
+            </li>
+        </ul>
+    </div>
+
+    <hr />
+
+    <div class="mt-4">
+        <h4>Administrare Date</h4>
+        <p>Folositi link-urile de mai jos pentru a introduce informatiile de baza in sistem:</p>
+        <ul style="list-style-type: none; padding-left: 0;">
+            <li class="mb-2">
+                <a asp-controller="Cities" asp-action="Index">Gestionare Orase</a>
+            </li>
+            <li class="mb-2">
+                <a asp-controller="Locations" asp-action="Index">Gestionare Locatii</a>
+            </li>
+            <li class="mb-2">
+                <a asp-controller="OccupancyStatus" asp-action="Index">Gestionare Status Ocupare</a>
+            </li>
+        </ul>
+    </div>
+</div>

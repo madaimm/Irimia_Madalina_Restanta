@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Irimia_Madalina_Restanta.Models.City>
+
+@{
+    ViewData["Title"] = "Listă Orașe";
+}
+
+
+<h1>Orașe Disponibile</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Adaugă Oraș Nou</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Nu există niciun oraș înregistrat în baza de date. Apasă pe "Adaugă Oraș Nou" pentru a introduce date.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@Html.DisplayFor(modelItem => item.Name)</strong>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

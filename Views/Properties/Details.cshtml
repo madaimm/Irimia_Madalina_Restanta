@@ -1,0 +1,67 @@
+﻿@model Irimia_Madalina_Restanta.Models.Property
+
+@{
+    ViewData["Title"] = "Detalii Proprietate";
+}
+
+<div class="container mt-4">
+    <h3>Detalii Proprietate</h3>
+    <hr />
+
+    <div>
+        <dl class="row">
+            <dt class="col-sm-3">Titlu</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+
+            <dt class="col-sm-3">Dormitoare</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Bedrooms)</dd>
+
+            <dt class="col-sm-3">Bai</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Bathrooms)</dd>
+
+            <dt class="col-sm-3">Etaj</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FloorNo)</dd>
+
+            <dt class="col-sm-3">Suprafata (mp)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FloorArea)</dd>
+
+            <dt class="col-sm-3">Pret Actual</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PriceInTaka) Taka</dd>
+
+            <dt class="col-sm-3">Locatie</dt>
+            <dd class="col-sm-9">@(Model.Location?.Name ?? "Nespecificat")</dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">@(Model.Status?.StatusName ?? "Nespecificat")</dd>
+        </dl>
+    </div>
+
+    <div class="mt-4 p-4 border rounded bg-light">
+        <h5>Evaluare prin Model Machine Learning</h5>
+        <p class="text-muted">Utilizati butonul de mai jos pentru a genera o estimare a pretului prin serviciul ML.NET.</p>
+
+        @if (ViewBag.PredictedPrice != null)
+        {
+            <div class="alert alert-warning border-warning">
+                <strong>Pret estimat de modelul ML: @ViewBag.PredictedPrice Taka</strong>
+            </div>
+        }
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="text-danger mt-2">
+                <strong>Eroare:</strong> @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Predict" method="post" class="mt-3">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-warning">Estimare pret (ML)</button>
+        </form>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-secondary btn-sm">Editeaza</a> |
+        <a asp-action="Index" class="btn btn-outline-primary btn-sm">Inapoi la lista</a>
+    </div>
+</div>

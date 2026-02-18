@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../PropertyPriceModel_WebApi/PropertyPriceModel_WebApi.csproj" />
+  <Project Path="Irimia_Madalina_Restanta.csproj" />
+</Solution>
